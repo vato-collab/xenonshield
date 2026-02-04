@@ -1,0 +1,33 @@
+api:
+  image: "ghcr.io/vato-collab/xenonshield-api:latest"
+  replicas: 2
+  port: 8000
+  env:
+    ENVIRONMENT: production
+    DEMO_MODE: "false"
+    RUN_MIGRATIONS: "true"
+    ALLOWED_ORIGINS: "https://your-console.domain"
+    ALLOW_CREDENTIALS: "false"
+    KAFKA_ENABLED: "false"
+    KAFKA_CONSUMER_ENABLED: "false"
+    REDIS_URL: ""
+    OTEL_ENABLED: "false"
+  secrets:
+    DATABASE_URL: ""
+    JWT_SECRET: ""
+
+web:
+  image: "ghcr.io/vato-collab/xenonshield-web:latest"
+  replicas: 2
+  port: 3000
+  env:
+    XENON_API_URL: "https://api.your-domain"
+    XENON_DEMO_MODE: "false"
+
+ingress:
+  enabled: true
+  className: "nginx"
+  host: "console.your-domain"
+  tls:
+    enabled: true
+    secretName: "xenonshield-tls"
