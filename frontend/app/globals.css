@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: #05060b;
+  color: #e2e8f0;
+  font-family: var(--font-space), sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-orbit), sans-serif;
+}
+
+.alien-card {
+  background: rgba(12, 18, 36, 0.72);
+  border: 1px solid rgba(103, 243, 255, 0.2);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), inset 0 0 45px rgba(103, 243, 255, 0.06);
+  backdrop-filter: blur(14px);
+}
+
+.glow-border {
+  border: 1px solid rgba(103, 243, 255, 0.4);
+  box-shadow: 0 0 20px rgba(103, 243, 255, 0.25);
+}
+
+.scanline {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(103, 243, 255, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 100% 6px;
+}
